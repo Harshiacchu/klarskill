@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Resume Agent build · mockup recording</title>
+    <link rel="icon" href="../../assets/brand/klarskill-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="mock.css" />
+  </head>
+  <body>
+    <!-- intro / outro cards -->
+    <div class="card-scene" id="intro">
+      <img src="../../assets/brand/klarskill-logo-on-dark.png" alt="KlarSkill" />
+      <h1>How we build the <em>Resume Agent</em></h1>
+      <p>The full setup in under 2 minutes · speaker: Preethi</p>
+      <span class="pill">mockup recording · scripted demo</span>
+    </div>
+
+    <div class="window" id="window">
+      <div class="chrome">
+        <i></i><i></i><i></i>
+        <div class="tab"><span class="fav"></span>Resume Agent · AI chat</div>
+        <div class="url">your AI chat › Projects › <b id="url-tail">Settings</b></div>
+        <span class="badge">MOCKUP</span>
+      </div>
+      <div class="app">
+        <aside class="side">
+          <div class="side-brand">AI chat</div>
+          <button class="side-item" id="nav-new">＋ New chat</button>
+          <button class="side-item" id="nav-projects">▦ Projects</button>
+          <div class="side-proj" id="side-proj" hidden>
+            <span>Resume Agent</span>
+          </div>
+          <div class="side-spacer"></div>
+          <button class="side-item" id="nav-settings">⚙ Settings</button>
+        </aside>
+
+        <main class="stage">
+          <!-- settings -->
+          <section class="view" id="v-settings">
+            <h2>Settings</h2>
+            <div class="tabs-row"><span>Profile</span><span id="cap-tab">Capabilities</span><span>Privacy</span></div>
+            <div class="setting" id="cap-panel" hidden>
+              <div>
+                <b>Code execution and file creation</b>
+                <p>Lets the assistant read PDFs properly and create files.</p>
+              </div>
+              <span class="switch" id="cap-switch"></span>
+            </div>
+          </section>
+
+          <!-- projects list -->
+          <section class="view" id="v-projects" hidden>
+            <div class="row-between"><h2>Projects</h2><button class="btn primary" id="btn-newproj">＋ New project</button></div>
+            <p class="muted">A Project is a room where the assistant always remembers your rules and your files.</p>
+            <div class="newproj" id="newproj" hidden>
+              <label>Project name<input id="proj-name" readonly /></label>
+              <label>Description <small>(only for you)</small><input value="Tailors my resume to one JD at a time" readonly /></label>
+              <button class="btn primary" id="btn-create">Create project</button>
+            </div>
+          </section>
+
+          <!-- project home -->
+          <section class="view" id="v-project" hidden>
+            <div class="proj-grid">
+              <div class="proj-main">
+                <h2>Resume Agent</h2>
+                <div class="composer big" id="proj-composer"><span id="proj-input"></span><span class="caret"></span></div>
+                <div class="chatlog" id="chat"></div>
+              </div>
+              <div class="proj-side">
+                <div class="box">
+                  <div class="row-between"><b>Instructions</b><button class="btn" id="btn-instr">Set project instructions</button></div>
+                  <p class="muted small" id="instr-state">No instructions yet</p>
+                </div>
+                <div class="box">
+                  <div class="row-between"><b>Files</b><button class="btn" id="btn-files">＋ Add</button></div>
+                  <div class="files" id="files"><p class="muted small">No files yet</p></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- instructions modal -->
+          <div class="modal" id="modal" hidden>
+            <div class="modal-box">
+              <div class="row-between"><b>Set project instructions</b><span class="muted small">P0 · from the KlarSkill kit</span></div>
+              <pre id="p0"></pre>
+              <div class="row-between"><span class="muted small" id="p0-count"></span><button class="btn primary" id="btn-save">Save instructions</button></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="card-scene" id="outro" hidden>
+      <img src="../../assets/brand/klarskill-logo-on-dark.png" alt="KlarSkill" />
+      <h1>agent = <em>instructions</em> + <em>knowledge</em> + <em>workflow</em> + <em>learned rules</em></h1>
+      <p>Prompts, Rules pack and the checker are in the resume-agent-kit</p>
+      <p class="links">klarskill.club · instagram.com/klarskill · linkedin.com/company/klarskill</p>
+    </div>
+
+    <div class="caption" id="caption"><b id="cap-step"></b><span id="cap-text"></span></div>
+    <div class="cursor" id="cursor"></div>
+    <button class="play" id="play" type="button">▶ Play the build</button>
+
+    <script src="mock.js"></script>
+  </body>
+</html>

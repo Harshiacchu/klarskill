@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build an AI Agent That Writes Your Resume · KlarSkill</title>
+    <meta
+      name="description"
+      content="KlarSkill workshop with Preethi: build a free, reusable resume agent, run it on your own resume and a real job description, and test the result like an ATS."
+    />
+    <link rel="icon" href="../assets/brand/klarskill-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css" />
+    <link rel="stylesheet" href="slides.css" />
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <!-- ================= 1. HOOK (11:00) ================= -->
+        <section data-chapter="Hook" data-clock="11:00">
+          <section class="title" data-background-gradient="radial-gradient(ellipse at 15% 0%, rgba(34,211,238,0.20), transparent 55%), radial-gradient(ellipse at 95% 100%, rgba(59,123,255,0.25), transparent 55%), linear-gradient(180deg, #0f1d2b 0%, #0b1219 100%)">
+            <div class="clock-mark"><b>11:00</b>IST · SUNDAY 27 DEC</div>
+            <div class="fill">
+              <img class="logo" src="../assets/brand/klarskill-logo-on-dark.png" alt="KlarSkill" />
+              <p class="kicker">KlarSkill workshop · 2 hours · live</p>
+              <h1>Build an AI Agent That Writes Your Resume, Then <em>Tests It Like an ATS</em></h1>
+              <p class="who"><b>Preethi</b><br /><span>Your trainer for today</span></p>
+              <div class="meta">
+                <span>no coding needed</span><span>free Claude account</span><span>bring 1 real job description</span>
+              </div>
+            </div>
+            <aside class="notes">
+              Good morning everyone, and welcome to KlarSkill! I'm Preethi, and for the next two hours we're going to build something together. Not just a better resume. A tool. By one o'clock, every one of you will have your own AI agent that interviews you, rewrites your resume for a specific job, checks it like an applicant tracking system, and tells you exactly what's missing. Keep your resume and your job description open in another tab. You'll need them in about twenty minutes.
+            </aside>
+          </section>
+
+          <section class="about">
+            <img class="logo" src="../assets/brand/klarskill-logo-on-dark.png" alt="KlarSkill" />
+            <h3>Learn by <em>building something real</em></h3>
+            <p class="lead">KlarSkill is a practical learning platform: hands on workshops, live classes and curated courses, run live online from Chennai.</p>
+            <div class="cards c3">
+              <div class="card"><span class="k">01</span><h4>Hands on learning</h4><p>Work on real projects and solve practical problems.</p></div>
+              <div class="card"><span class="k">02</span><h4>Expert guidance</h4><p>Learn from experienced professionals and industry experts.</p></div>
+              <div class="card hot"><span class="k">03</span><h4>Real outcomes</h4><p>Build a portfolio, gain confidence and apply your skills in real life.</p></div>
+            </div>
+            <div class="stats">
+              <div><b>2,400+</b><span>active learners across India</span></div>
+              <div><b>38</b><span>practitioner mentors</span></div>
+              <div><b>klarskill.club</b><span>workshops, courses and live programs</span></div>
+            </div>
+            <aside class="notes">
+              Before we start, thirty seconds on who we are. KlarSkill is a practical learning platform. Our whole idea is that you learn technology by doing it, not by watching it. So every workshop ends with something you actually built. Today that's your own resume agent. More than two thousand four hundred learners across India have learned with us, with thirty eight practitioner mentors. If you like today's format, klarskill dot club has the other workshops, and the courses opening soon. Okay, here's the plan for the next two hours.
+            </aside>
+          </section>
+
+          <section class="agenda">
+            <h3>Today, <em>in nine blocks</em></h3>
+            <p class="lead">Two hours. By 1:00 PM you leave with a working agent, a tailored resume, an ATS report and a gap checklist.</p>
+            <ol class="agenda-list">
+              <li><time>11:00</time><b>Hook</b><span>Why your resume has two readers</span></li>
+              <li><time>11:08</time><b>How an ATS reads you</b><span>What breaks parsing, myth or fact</span></li>
+              <li><time>11:20</time><b>Build the agent</b><span>Instructions, files, flow, memory</span></li>
+              <li><time>11:35</time><b>Socratic interview</b><span>Dig out 5 to 10 real facts</span></li>
+              <li class="brk"><time>11:55</time><b>Break</b><span>5 minutes, catch up</span></li>
+              <li><time>12:00</time><b>Tailor to the JD</b><span>Your real job description</span></li>
+              <li><time>12:15</time><b>ATS check</b><span>Score, match report, gaps</span></li>
+              <li><time>12:30</time><b>Export</b><span>Jake's Resume, one clean PDF</span></li>
+              <li><time>12:45</time><b>Without Claude</b><span>A backup method</span></li>
+              <li><time>12:52</time><b>Train it + hot seat Q&amp;A</b><span>Make it yours, then your questions</span></li>
+            </ol>
+            <aside class="notes">
+              Here's our two hours. First we'll look at how software actually reads your resume, because that changes how you write it. Then we build the agent, and the best part, it interviews you. After a five minute break, we tailor your resume to a real job description, check it like an ATS, and export a clean PDF. I'll also show you a backup method that works without Claude, and we'll finish with how to keep training your agent, plus a hot seat Q and A. Keep your resume and your job description open in another tab. You'll need them soon.
+            </aside>
+          </section>
+
+          <section class="socratic">
+            <p class="who-asks">Type your answer in the chat</p>
+            <p class="q">How long does a recruiter look at your resume the first time?</p>
+            <p class="hint">Just a number, in seconds. No googling.</p>
+            <div class="answer fragment">
+              About <b>7 seconds</b> for the first pass, in a widely cited eye tracking study by Ladders.
+              And before a human even sees it, your file usually goes through an <b>Applicant Tracking System</b>.
+            </div>
+            <p class="deeper fragment">So how many readers does your resume really have?</p>
+            <div class="answer fragment">Two. <b>Software first</b>, then a tired human for 7 seconds. Today we write for both.</div>
+            <aside class="notes">
+              Quick question before we start. Type in the chat: how long do you think a recruiter looks at your resume the first time? Just a number in seconds. [wait twenty seconds, read a few answers aloud] Okay, I see thirty, sixty, someone said two minutes, that's very generous. [click] A widely cited eye tracking study by Ladders found it's about seven seconds for the first pass. And before a human even sees it, at most companies your file goes through an applicant tracking system, an ATS. [click] So let me ask you something deeper. How many readers does your resume actually have? [let a few people answer] [click] Exactly. Two. Software first, and then a tired human for seven seconds. Everything we do today is about writing for both of them.
+            </aside>
+          </section>
+
+          <section>
+            <h3>Try it: the <em>7 second test</em></h3>
+            <div class="split wide-left">
+              <div class="seven" id="seven">
+                <div class="sheet crop"><img src="../assets/img/rohan_before.png" alt="Rohan's original two column resume with a photo, icons and star ratings" /></div>
+                <div class="count" id="seven-count">7</div>
+                <div class="ask">What job is Rohan applying for?<br />Name one thing he built.</div>
+              </div>
+              <div class="stack">
+                <p>This is <b>Rohan</b>, our demo student. He's fictional, so no real person's details are on screen.</p>
+                <p class="small">Press start. You get 7 seconds, like a recruiter. Then answer in the chat.</p>
+                <div><button class="act" id="seven-start" type="button">▶ Start 7 seconds</button></div>
+                <div class="callout fragment">Most people remember the <b>photo</b> and the <b>stars</b>. Nobody remembers a project. That's the problem we fix today.</div>
+              </div>
+            </div>
+            <aside class="notes">
+              Let's feel this ourselves. This is Rohan, our demo student for today. He's fictional, so we can be as honest as we like about his resume. I'll give you exactly seven seconds, like a recruiter. Ready? [click Start, stay silent for seven seconds] Okay. In the chat: what job is Rohan applying for? And name one thing he built. [read answers] Most of you remember the photo, the star ratings, maybe the blue sidebar. Almost nobody can name a project. [click] And that's the whole problem. The good stuff is in there, it just isn't where the eye goes.
+            </aside>
+          </section>
+
+          <section>
+            <h3>Where we're going: <em>before → after</em></h3>
+            <div class="split even">
+              <div>
+                <div class="sheet crop"><img src="../assets/img/rohan_before.png" alt="Before: two columns, photo, star ratings" /></div>
+                <p class="cap bad">Before · two columns · ATS score 20/100</p>
+              </div>
+              <div>
+                <div class="sheet crop"><img src="../assets/img/rohan_after.png" alt="After: single column Jake's Resume format" /></div>
+                <p class="cap ok">After · Jake's Resume · ATS score 81/100</p>
+              </div>
+            </div>
+            <aside class="notes">
+              Here's where we're going. On the left, Rohan's resume as he sent it: two columns, a photo, star ratings. On the right, the same Rohan two hours later, in a single column format called Jake's Resume. Our checker scores the left one 20 out of 100 and the right one 81. And here's the important part: there is nothing on the right that Rohan didn't actually do. We didn't add a single fake skill. We just dug out what was already true.
+            </aside>
+          </section>
+
+          <section>
+            <h3>One promise, one warning</h3>
+            <div class="split even">
+              <div class="takeaway"><p class="label">The promise</p>Every line on your new resume will be <b>true</b> and will come from <b>your own answers</b>.</div>
+              <div class="takeaway"><p class="label">The warning</p>This agent will <b>question you</b>. Claim a skill you can't explain, and it <b>removes it</b>. That's the point.</div>
+            </div>
+            <div class="flow">
+              <div class="stop"><span class="num">01</span><h4>Interview</h4><p>Dig out real facts</p><span class="min">11:35</span></div>
+              <div class="stop"><span class="num">02</span><h4>Tailor</h4><p>Same you, the JD's words</p><span class="min">12:00</span></div>
+              <div class="stop"><span class="num">03</span><h4>ATS check</h4><p>Score, parse, gaps</p><span class="min">12:15</span></div>
+              <div class="stop"><span class="num">04</span><h4>Export</h4><p>Jake's Resume PDF</p><span class="min">12:30</span></div>
+              <div class="stop"><span class="num">05</span><h4>Reuse</h4><p>Every new job, 15 min</p><span class="min">12:52</span></div>
+            </div>
+            <aside class="notes">
+              One promise and one warning. The promise: every line on your new resume will be true and will come from your own answers. The warning: this agent will question you. If you claim a skill you can't explain, it will take it off. And honestly, that's the point. It's protecting you from the interview question you can't answer. Here's our route for today: we interview, we tailor, we check it like an ATS, we export a clean PDF, and then you reuse the agent for every job after today. The times on the clock rail on the right tell you where we are.
+            </aside>
+          </section>
+
+          <section class="socratic">
+            <p class="who-asks">Two words, explained honestly</p>
+            <p class="q">When I say <em>“AI agent”</em> and <em>“training”</em>, what do you picture?</p>
+            <div class="cards c2 fragment">
+              <div class="card hot"><span class="k">AGENT</span><h4>An AI with standing instructions</h4><p>Reference files and a fixed workflow it follows every time: interview you, rewrite, check like an ATS, report gaps. Built inside a Claude Project. <b>Not</b> a robot that applies to jobs.</p></div>
+              <div class="card hot"><span class="k">TRAINING</span><h4>The way you train a new teammate</h4><p>Nobody fine tunes a model today. You write rules, give good and bad examples, and save corrections back into its instructions.</p></div>
+            </div>
+            <aside class="notes">
+              Before we build anything, two words that get oversold a lot. When I say AI agent and training, what do you picture? Type it. [read a few: robots, coding, neural networks] Fair! Here's what they mean today. [click] An agent is just an AI with standing instructions, reference files and a fixed workflow it follows every time. Interview you, rewrite, check, report. We build it inside a Claude Project. It is not a robot that goes and applies to jobs for you. And training: nobody here is fine tuning a model. You train this agent the way you'd train a new teammate. Written rules, good and bad examples, and corrections that you save back into its instructions. I'm saying this plainly because most workshops oversell it.
+            </aside>
+          </section>
+        </section>
+
+        <!-- ================= 2. HOW AN ATS READS YOU (11:08) ================= -->
+        <section data-chapter="ATS" data-clock="11:08">
+          <section class="part" data-background-gradient="radial-gradient(ellipse at 15% 0%, rgba(34,211,238,0.14), transparent 55%), linear-gradient(180deg, #0f1d2b 0%, #0b1219 100%)">
+            <div class="clock-mark"><b>11:08</b>BLOCK 2 · 12 MIN</div>
+            <div class="fill">
+              <p class="kicker">Block 2 · How an ATS reads you</p>
+              <h2>Your first reader is <em>software</em></h2>
+              <div class="coming"><span>what an ATS does</span><span>live parse demo</span><span>3 myths</span></div>
+            </div>
+            <aside class="notes">Block two. Let's meet your first reader: the software.</aside>
+          </section>
+
+          <section class="socratic">
+            <p class="who-asks">Vote in the chat: A, B or C</p>
+            <p class="q">Your application got rejected. Who most likely rejected it?</p>
+            <div class="cards c3">
+              <div class="card"><span class="k">A</span><h4>A robot</h4><p>The ATS read it and said no</p></div>
+              <div class="card"><span class="k">B</span><h4>A search</h4><p>A recruiter searched, you didn't show up</p></div>
+              <div class="card"><span class="k">C</span><h4>A question</h4><p>A knockout question, like work authorization</p></div>
+            </div>
+            <div class="answer fragment">Usually <b>B or C</b>. An ATS like Workday, Greenhouse, Lever or Taleo does three jobs: it <b>stores</b> applications, <b>parses</b> your file into fields, and lets recruiters <b>search</b>. It's a recruiter typing <code>Python AND SQL</code> and your resume not showing up.</div>
+            <aside class="notes">
+              Vote in the chat. Your application got rejected. Who most likely rejected it? A, a robot. B, a search. C, a knockout question. [wait for votes] Lots of A's. That's the story everyone hears. [click] But most of the time it's B or C. An ATS like Workday, Greenhouse, Lever or Taleo does three main jobs. It stores applications, it parses your file into fields like name, education and skills, and it lets recruiters search and filter. So it's usually not a robot rejecting you. It's a recruiter typing Python AND SQL, and your resume not showing up. Which raises the obvious question: what if the parser can't even read your file?
+            </aside>
+          </section>
+
+          <section>
+            <h3>What the parser <em>actually</em> sees</h3>
+            <div class="split wide-right">
+              <div>
+                <div class="sheet crop" style="height: 470px"><img src="../assets/img/rohan_before.png" alt="Rohan's two column resume" /></div>
+                <p class="cap">What you see · rohan_before.pdf</p>
+              </div>
+              <div class="term">
+                <div class="term-bar"><i></i><i></i><i></i><span>pdfplumber · copy paste test</span><button class="run" data-out="#parse-out" type="button">▶ Run</button></div>
+                <pre><code class="output nohighlight" id="parse-out" data-noescape>B.Tech Computer Science, ABC Institute of Technology, Pune <mark>HTML/CSS ★★★★★</mark>
+2023 – 2027 · CGPA: 8.1 <mark>JavaScript ★★★☆☆</mark>
+HSC (Class XII) – 88% | SSC (Class X) – 92%
+<mark>React ★★★☆☆</mark>
+INTERNSHIP <mark>Node.js ★★★☆☆</mark>
+<mark>MySQL ★★★★☆</mark>
+Web Development Intern, Small Software Firm, Pune · May – June 2025
+<mark>MongoDB ★★★☆☆</mark>
+• Responsible for working on the company website.
+• Learned Docker and GitHub. <mark>Machine Learning ★★★★☆</mark>
+• Worked with the team on various tasks. <mark>Deep Learning ★★★☆☆</mark>
+<span class="dim">…</span>
+<span class="dim">=== PARSE CHECK ===</span>
+<mark>MISS</mark> LinkedIn        <mark>MISS</mark> 'Experience' heading
+Icons an ATS may drop: <mark>⌂ ★ ☆ ☎ ✉</mark></code></pre>
+              </div>
+            </div>
+            <aside class="notes">
+              Here's the live demo. On the left, Rohan's PDF. On the right, I've run the exact same text extraction a parser does, using a library called pdfplumber. This is real output, not a mock up. [click Run] Look at this. The two columns got mixed. The skills from the right sidebar are now stuck in the middle of his education line: ABC Institute of Technology, Pune, HTML CSS five stars. His internship bullet now says Learned Docker and GitHub, Machine Learning, four stars. The icons for phone and email became odd symbols. And there's no Experience heading, because he wrote Internship. If the parser can't read it, the recruiter's search can't find it. You can do this test yourself right now: open your PDF, Ctrl A, Ctrl C, paste into Notepad.
+            </aside>
+          </section>
+
+          <section>
+            <h3>Myth or fact? <em>Vote, then flip</em></h3>
+            <div class="flips">
+              <div class="flip" tabindex="0">
+                <div class="front"><p class="label">Claim 1</p><p class="claim">“75% of resumes are rejected by the ATS before a human sees them.”</p><p class="vote">type M or F · click to flip</p></div>
+                <div class="back myth"><p class="verdict">Myth</p>Nobody has ever produced the study behind that number. Rejection usually comes from <b>knockout questions</b> or a <b>recruiter's filters</b>.</div>
+              </div>
+              <div class="flip" tabindex="0">
+                <div class="front"><p class="label">Claim 2</p><p class="claim">“Hide keywords in white text and the ATS will rank you higher.”</p><p class="vote">type M or F · click to flip</p></div>
+                <div class="back myth"><p class="verdict">Myth</p>Parsers extract <b>all</b> text. The recruiter sees a pile of keywords in the parsed view. It looks dishonest.</div>
+              </div>
+              <div class="flip" tabindex="0">
+                <div class="front"><p class="label">Claim 3</p><p class="claim">“One great resume works for every job.”</p><p class="vote">type M or F · click to flip</p></div>
+                <div class="back myth"><p class="verdict">Myth</p>Roles are searched with different words. Data analyst: <i>SQL, Power BI</i>. Backend: <i>REST APIs, Node</i>. Same you, different words in front.</div>
+              </div>
+              <div class="flip" tabindex="0">
+                <div class="front"><p class="label">Claim 4</p><p class="claim">“A two column template can scramble your resume for a parser.”</p><p class="vote">type M or F · click to flip</p></div>
+                <div class="back fact"><p class="verdict">Fact</p>You just watched it happen. Sidebars bleed into the main column line by line.</div>
+              </div>
+              <div class="flip" tabindex="0">
+                <div class="front"><p class="label">Claim 5</p><p class="claim">“Star ratings show recruiters how good you are at a skill.”</p><p class="vote">type M or F · click to flip</p></div>
+                <div class="back myth"><p class="verdict">Myth</p>The parser turns them into ★★★☆☆ or drops them. And who decides 4 stars in Java? A bullet with proof beats any rating.</div>
+              </div>
+              <div class="flip" tabindex="0">
+                <div class="front"><p class="label">Claim 6</p><p class="claim">“Using the JD's exact words for skills you really have helps.”</p><p class="vote">type M or F · click to flip</p></div>
+                <div class="back fact"><p class="verdict">Fact</p>If the JD says <b>REST APIs</b> and you wrote “backend stuff,” the search misses you. Translate, don't invent.</div>
+              </div>
+            </div>
+            <aside class="notes">
+              Lightning round! I'll read a claim, you type M for myth or F for fact, then I flip it. Claim one: 75 percent of resumes are rejected by the ATS. [votes, flip] Myth. Nobody has ever produced the study behind that number. Claim two: hide keywords in white text. [flip] Myth. Parsers extract all the text, so the recruiter sees a pile of keywords. It looks dishonest. Claim three: one resume for everything. [flip] Myth. A data analyst job searches SQL and Power BI. A backend job searches REST APIs and Node. Same you, different words in front. Claim four: two column templates can scramble your resume. [flip] Fact, you just saw it. Claim five: star ratings show how good you are. [flip] Myth. And honestly, who decides you're four stars in Java? Claim six: using the JD's exact words for skills you really have. [flip] Fact. Translate, don't invent.
+            </aside>
+          </section>
+
+          <section>
+            <h3>So how do you honestly beat an ATS?</h3>
+            <div class="cards c3">
+              <div class="card hot"><span class="k">01</span><h4>Readable format</h4><p>One column, standard headings, plain text contact line. Passes the copy paste test.</p></div>
+              <div class="card hot"><span class="k">02</span><h4>The right words</h4><p>The JD's exact terms, for skills you genuinely have, inside bullets.</p></div>
+              <div class="card hot"><span class="k">03</span><h4>Proof next to every claim</h4><p>No skill without a bullet. No bullet without a number or a result.</p></div>
+            </div>
+            <p class="callout">Boring and powerful. Our agent does all three, and it <b>never invents</b>.</p>
+            <aside class="notes">
+              So the honest way to beat an ATS is boring, and it's powerful. A readable format. The right words. And proof next to every claim. That's it. No tricks. And the agent we're about to build does all three, without ever inventing anything about you.
+            </aside>
+          </section>
+        </section>
+
+        <!-- ================= 3. BUILD THE AGENT (11:20) ================= -->
+        <section data-chapter="Build" data-clock="11:20">
+          <section class="part" data-background-gradient="radial-gradient(ellipse at 15% 0%, rgba(34,211,238,0.14), transparent 55%), linear-gradient(180deg, #0f1d2b 0%, #0b1219 100%)">
+            <div class="clock-mark"><b>11:20</b>BLOCK 3 · 15 MIN</div>
+            <div class="fill">
+              <p class="kicker">Block 3 · Build the agent</p>
+              <h2>Fifteen minutes to <em>your own agent</em></h2>
+              <div class="coming"><span>what makes an agent</span><span>6 setup steps</span><span>the P0 brain</span><span>the build, on video</span></div>
+            </div>
+            <aside class="notes">Block three. In fifteen minutes, you'll have your own agent.</aside>
+          </section>
+
+          <section class="socratic">
+            <p class="who-asks">Think before you answer</p>
+            <p class="q">If you paste “fix my resume” into ChatGPT, what's <em>missing</em> that a good senior would have?</p>
+            <p class="hint">Type one thing. There's no wrong answer.</p>
+            <div class="answer fragment">A good senior has <b>rules</b> (never lie), <b>context</b> (your resume, the job), a <b>process</b> (ask first, then write) and a <b>memory</b> of what you told them last time.</div>
+            <p class="deeper fragment">So what if we gave the AI exactly those four things?</p>
+            <aside class="notes">
+              Think about this one. If you paste fix my resume into ChatGPT, what's missing, compared to a good senior who's helping you? Type one thing. [read answers: it doesn't know me, it makes stuff up, it doesn't know the job] Great answers. [click] A good senior has rules, like never lie. They have context, your resume and the job. They have a process: they ask you questions before writing anything. And they remember what you told them last time. [click] So here's the question. What if we gave the AI exactly those four things? That's literally what an agent is.
+            </aside>
+          </section>
+
+          <section>
+            <h3>An agent is <em>four parts</em>. Switch them off and watch.</h3>
+            <div class="frame-wrap">
+              <iframe src="../agent-lab/?embed#build" title="Agent Lab: assemble the agent" loading="lazy"></iframe>
+            </div>
+            <p class="small">Agent Lab · <a href="../agent-lab/#build" target="_blank">open full screen</a></p>
+            <aside class="notes">
+              This is our Agent Lab. On the left, the four parts: instructions, knowledge, workflow and learned rules. On the right, what the agent says. Let's start with the Kubernetes message. With all four on, it asks Rohan for proof. Now watch. I switch off instructions. [click Instructions] It happily adds Kubernetes, and it even invents AWS and Microservices. That's a chatbot, not an agent. Switch it back on, switch off knowledge, and now it says I don't have your resume yet. Try the third message: rewrite my library bullet. Switch off learned rules, and the word leveraged comes back. Every part does a job. Remove one, and you can see exactly what breaks.
+            </aside>
+          </section>
+
+          <section>
+            <h3>Build it: <em>6 clicks</em></h3>
+            <div class="split">
+              <ol class="steps">
+                <li>Go to <b>claude.ai</b>, sign up (Google is fastest)</li>
+                <li>Settings › Capabilities › switch on <b>Code execution and file creation</b></li>
+                <li>Projects › New Project › name it <code>Resume Agent</code></li>
+                <li><b>Set project instructions</b> › paste <b>P0</b> › save</li>
+                <li>Project files › <b>+</b> › your resume PDF, JD as <code>.txt</code>, <code>rules_pack.md</code></li>
+                <li>Start a chat <b>inside the Project</b> and type <code>start</code></li>
+              </ol>
+              <div class="stack">
+                <div class="card hot"><span class="k">THINK OF IT AS</span><h4>A room where Claude remembers</h4><p>Your rules and your files stay there for every chat. The free plan gives you up to 5 Projects.</p></div>
+                <div class="card"><span class="k">CO HOST</span><h4>Watch the chat</h4><p>P0 and the Rules pack get pasted there right now. Stuck? Type <b>stuck</b>.</p></div>
+              </div>
+            </div>
+            <aside class="notes">
+              Okay, let's build. Open claude.ai. On the left, click Projects, then New Project. Name it Resume Agent. A Project is like a room where Claude always remembers your rules and your files. On the free plan you can make up to five. [screen share each click; co host pastes P0 in the chat] Before that, one setting: Settings, Capabilities, switch on Code execution and file creation. That's what lets Claude read your PDF properly. Now click Set project instructions, and paste the long prompt our co host just shared. That's P0, the brain of your agent. Then in the project files, click plus and add three things: your resume PDF, the job description as a text file, and the Rules pack file. And finally, start a new chat inside the Project and type start.
+            </aside>
+          </section>
+
+          <section>
+            <h3>P0, the brain: <em>four lines matter most</em></h3>
+            <div class="split wide-left">
+              <div class="term">
+                <div class="term-bar"><i></i><i></i><i></i><span>P0 · Set project instructions</span></div>
+                <pre><code class="wrap nohighlight" data-noescape>You are my Resume Agent. ...
+
+NON-NEGOTIABLE RULES
+<mark class="hi">1. Never invent facts, numbers, tools, employers,
+   dates or results.</mark> Every claim must come from my
+   resume or my answers in chat. ...
+<mark class="hi">2. If a JD skill is missing from my experience,
+   do NOT add it.</mark> Put it in the Gap Checklist.
+<mark class="hi">3. Every skill must be proven in at least one
+   bullet</mark>, or explained in 2+ sentences.
+4. Use the JD's exact wording for skills I have ...
+
+MY WORKFLOW
+<mark class="hi">INTERVIEW · TAILOR · STUFF-CHECK · ATS-CHECK
+REPORT · EXPORT · LEARN</mark>
+
+WHEN I TYPE "start"
+Reply with a 4-line plan and ask your first question.</code></pre>
+              </div>
+              <div class="stack">
+                <div class="card"><span class="k">RULE 1</span><h4>Never invent</h4><p>Unknown number? It asks. Still unknown? It writes “~500” only if you approve.</p></div>
+                <div class="card"><span class="k">RULE 2 + 3</span><h4>No stuffing</h4><p>Missing skills go to a gap checklist, never onto the resume.</p></div>
+                <div class="card"><span class="k">MODES</span><h4>A fixed workflow</h4><p>You type the mode name, or it suggests the next one.</p></div>
+              </div>
+            </div>
+            <aside class="notes">
+              Let me read you the important bits of P0. Rule one: never invent facts, numbers, tools, employers, dates or results. If it doesn't know a number, it has to ask you. Rule two: if the job wants a skill you don't have, it does not add it. It goes on a gap checklist instead. Rule three, the stuffing rule: every skill in your skills section has to be proven in a bullet, or you have to be able to explain it in two sentences. Then the workflow: seven modes, interview, tailor, stuff check, ATS check, report, export and learn. And at the bottom, what to do when you type start. Quick check now: type start in a new chat inside your project. If your agent replies with a short plan and its first question, give me a thumbs up in the chat. [wait for about 80 percent thumbs] Common snags: if the PDF isn't reading, switch on code execution, or paste your resume as text. And if the agent ignores the rules, you probably opened a normal chat instead of one inside the project.
+            </aside>
+          </section>
+
+          <section>
+            <h3>The whole build, <em>once, in under 2 minutes</em></h3>
+            <div class="video-wrap">
+              <video src="../video/agent-build-mockup.mp4" poster="../video/poster.png" controls preload="metadata" playsinline></video>
+            </div>
+            <p class="small">A scripted screen recording of the build, captured in Brave · <a href="../video/agent-build-mockup.mp4" target="_blank">open the video</a></p>
+            <aside class="notes">
+              If you got lost at any step, here's the entire build in under two minutes: the settings switch, the new project, pasting P0, adding the three files, typing start, the first interview questions, the Kubernetes moment, the tailor table and the score going from 20 to 81. The link is in the take home kit, so you can rewatch it later at your own pace.
+            </aside>
+          </section>
+        </section>
+
+        <!-- ================= 4. SOCRATIC INTERVIEW (11:35) ================= -->
+        <section data-chapter="Interview" data-clock="11:35">
+          <section class="part" data-background-gradient="radial-gradient(ellipse at 15% 0%, rgba(34,211,238,0.14), transparent 55%), linear-gradient(180deg, #0f1d2b 0%, #0b1219 100%)">
+            <div class="clock-mark"><b>11:35</b>BLOCK 4 · 20 MIN</div>
+            <div class="fill">
+              <p class="kicker">Block 4 · The Socratic interview</p>
+              <h2>The best lines aren't written. <em>They're dug out.</em></h2>
+              <div class="coming"><span>the question ladder</span><span>live on Rohan</span><span>spot the lie</span><span>your turn: 12 min</span></div>
+            </div>
+            <aside class="notes">
+              Block four, and this is my favourite part. Here's the secret of good resumes: the best lines aren't written, they're dug out. Most of you have done more than your resume says. You just never counted it.
+            </aside>
+          </section>
+
+          <section class="socratic">
+            <p class="who-asks">Socrates, 2,400 years ago</p>
+            <p class="q">Why would an agent that <em>asks</em> you questions beat one that just <em>writes</em> for you?</p>
+            <div class="answer fragment">Because <b>you</b> hold the facts. Socrates never lectured; he asked questions until people discovered what they already knew. A good interviewer does the same, and so does our agent.</div>
+            <p class="deeper fragment">And what happens in a real interview if a line came from the AI and not from you?</p>
+            <aside class="notes">
+              Here's a question for you. Why would an agent that asks you questions beat one that just writes for you? [answers] [click] Because you hold the facts. The AI doesn't know you added an index to make search faster. Socrates, two and a half thousand years ago, never lectured. He just kept asking questions until people discovered what they already knew. That's exactly what we told our agent to do. [click] And think about this: what happens in a real interview if a line on your resume came from the AI and not from you? [let them answer] Right. You get asked about it, and you freeze.
+            </aside>
+          </section>
+
+          <section>
+            <h3>The <em>question ladder</em> it climbs for every project</h3>
+            <div class="split wide-left">
+              <div class="ladder">
+                <div class="rung fragment"><b>Me vs team</b><span>“What did <i>you</i> build, versus your teammates?”</span></div>
+                <div class="rung fragment"><b>Scale</b><span>“How many users, records, endpoints, people?”</span></div>
+                <div class="rung fragment"><b>Problem</b><span>“What broke, and how did you fix it?”</span></div>
+                <div class="rung fragment"><b>Hidden tools</b><span>“What did you use that isn't on the resume?”</span></div>
+                <div class="rung fragment"><b>Outcome</b><span>“Who used it? What improved? What did you learn?”</span></div>
+              </div>
+              <div class="term">
+                <div class="term-bar"><i></i><i></i><i></i><span>P1 · paste into your Project chat</span></div>
+                <pre><code class="wrap nohighlight">Mode: INTERVIEW.
+Read my resume. For each experience and
+project, in order of how relevant it is to
+the job, ask me up to 4 questions ...
+Ask about ONE item at a time. After I
+answer, draft 2-3 bullets using only my
+answers, and mark any number I haven't
+confirmed with [confirm?].</code></pre>
+              </div>
+            </div>
+            <aside class="notes">
+              This is the question ladder. For every project, the agent climbs it. [click] First: what did you build, versus your teammates? [click] Scale: how many users, records, endpoints, people? [click] The problem: what broke, and how did you fix it? Interviewers love this one. [click] Hidden tools: what did you use that isn't even on your resume? [click] And the outcome: who used it, what improved, what did you learn. On the right is prompt P1, which tells the agent to do exactly this, one project at a time, and to mark any number you haven't confirmed.
+            </aside>
+          </section>
+
+          <section>
+            <h3>Watch it work on <em>Rohan's library app</em></h3>
+            <div class="morph">
+              <p class="tag">On the resume</p>
+              <div class="line weak">• Made a library management system for college.<br />• Has login, add books, search books features.</div>
+              <p class="tag fragment" data-fragment-index="1">The agent asks</p>
+              <div class="line fragment" data-fragment-index="1">How many records? What did you build personally? What broke, and how did you fix it?</div>
+              <p class="tag fragment" data-fragment-index="2">Rohan answers honestly</p>
+              <div class="line ans fragment" data-fragment-index="2">“Around 500 books, 3 of us, I did the backend and login. Search by title was slow so I added an index. I wrote 6 Flask routes.”</div>
+              <p class="tag fragment" data-fragment-index="3">The agent drafts</p>
+              <div class="line strong fragment" data-fragment-index="3">• Built 6 REST API routes in Flask, including login and search, for a 3 person app storing 500+ book records in MySQL<br />• Added a database index on book titles to speed up title search</div>
+            </div>
+            <aside class="notes">
+              Let me show you on Rohan. Here's what his resume said: made a library management system, has login, add books, search books. [click] Paste P1, and see what it asks: how many records or users did it handle? What did you build personally versus your teammates? What broke, and how did you fix it? [click] And I'll answer honestly, even with small numbers: around 500 books, three of us, I did the backend and login, search was slow so I added an index, I wrote six Flask routes. [click] Look at the line it drafted. Built six REST API routes in Flask, including login and search, for a three person app storing 500 plus book records. Small project, honest numbers, but now it sounds like engineering.
+            </aside>
+          </section>
+
+          <section>
+            <h3>Game: <em>spot the invented bullet</em></h3>
+            <p class="small">Rohan's agent drafted three bullets. One contains something he never said. Which one? Vote 1, 2 or 3, then click it.</p>
+            <div class="spot" id="spot">
+              <button type="button" class="true">1 · Built the Node.js/Express API and MongoDB data layer for a 2 person app covering ~2,000 restaurants from city hygiene data<span class="why">True: “I built the Node/Express API and MongoDB part. City data had about 2,000 restaurants.”</span></button>
+              <button type="button" class="lie">2 · Trained a random forest on 1,000 text samples, reaching 94% accuracy and cutting teacher grading time by 40%<span class="why">Invented. Rohan said R² 0.52 vs 0.35, nothing about 94% accuracy or teachers. Rule 1 should have caught this: ask, don't guess.</span></button>
+              <button type="button" class="true">3 · Containerized the company website with Docker and set up a GitHub based deployment workflow<span class="why">True: “I put the site in a Docker container and set up GitHub so the team could deploy by pushing code.”</span></button>
+            </div>
+            <p class="callout fragment">If an agent ever writes a number you didn't give it, reply: <b>“Rule 1: never invent. Remove it or ask me.”</b> Then save it with P8.</p>
+            <aside class="notes">
+              Let's play a game. Rohan's agent drafted three bullets, and one of them has something Rohan never said. Vote one, two or three in the chat. [wait for votes, then click any bullet to reveal] It's number two. Rohan's real answer was: linear regression baseline gave R squared 0.35, my random forest got 0.52. Ninety four percent accuracy, and cutting teacher grading time by forty percent? Completely made up. And it sounds great, right? That's exactly why it's dangerous. [click] So if your agent ever writes a number you didn't give it, reply: Rule one, never invent, remove it or ask me. And later we'll save that as a permanent rule.
+            </aside>
+          </section>
+
+          <section>
+            <h3>What if you <em>bluff</em>?</h3>
+            <div class="split even">
+              <div class="morph">
+                <p class="tag">The agent asks</p>
+                <div class="line">Your skills list Kubernetes ★★. What did you run on it?</div>
+                <p class="tag fragment" data-fragment-index="1">Rohan, honestly</p>
+                <div class="line ans fragment" data-fragment-index="1">“Honestly I only watched one video.”</div>
+                <p class="tag fragment" data-fragment-index="2">The agent</p>
+                <div class="line strong fragment" data-fragment-index="2">Removed Kubernetes. Added to your gap checklist: containerize a project with Docker first.</div>
+              </div>
+              <div class="takeaway fragment" data-fragment-index="3">
+                <p class="label">Your interview protection</p>
+                If the agent asks about something you didn't really do, <b>say so</b>. It removes it or makes it smaller. Better the agent catches it today than an interviewer next month.
+              </div>
+            </div>
+            <aside class="notes">
+              And what if you bluff? Rohan's skills say Kubernetes, two stars. So the agent asks: what did you run on it? [click] And Rohan, to his credit, says: honestly, I only watched one video. [click] Watch what it does. It removes Kubernetes and puts it on his gap checklist instead. [click] That's your interview protection. If the agent asks about something you didn't really do, just say so. Better the agent catches it today than an interviewer next month.
+            </aside>
+          </section>
+
+          <section>
+            <h3>Your turn: <em>answer at least 5 questions</em></h3>
+            <div class="split">
+              <div>
+                <div class="timer" data-min="12">12:00</div>
+                <div class="timer-controls"><button class="act" type="button" data-timer="start">▶ Start</button><button class="act ghost" type="button" data-timer="reset">Reset</button></div>
+              </div>
+              <ul>
+                <li>Paste <b>P1</b> in your Project chat</li>
+                <li>Don't know a number? Say <b>“about”</b> or <b>“I don't know”</b></li>
+                <li>It will <b>never</b> make numbers up for you</li>
+                <li>Got a great line? Share it in the chat</li>
+              </ul>
+            </div>
+            <aside class="notes">
+              Your turn. You have twelve minutes. Paste P1 into your project chat and answer at least five questions. If you don't know a number, say about, or say you don't know. The agent is told never to make numbers up. [click Start; walk the chat; read out one great student answer, with permission, to energise the room]
+            </aside>
+          </section>
+        </section>
+
+        <!-- ================= BREAK (11:55) ================= -->
+        <section data-chapter="Break" data-clock="11:55">
+          <section class="part" data-background-gradient="radial-gradient(ellipse at 50% 120%, rgba(59,123,255,0.25), transparent 60%), linear-gradient(180deg, #0f1d2b 0%, #0b1219 100%)">
+            <div class="fill">
+              <p class="kicker">Break · catch up</p>
+              <div class="timer" data-min="5">5:00</div>
+              <div class="timer-controls"><button class="act" type="button" data-timer="start">▶ Start</button><button class="act ghost" type="button" data-timer="reset">Reset</button></div>
+              <p>Stuck? Type <b>stuck</b> in the chat and our co host will reach you.</p>
+            </div>
+            <aside class="notes">Five minute break. Anyone stuck, type stuck in the chat and our co host will reach you. [Start the timer]</aside>
+          </section>
+        </section>
+
+        <!-- ================= 5. TAILOR (12:00) ================= -->
+        <section data-chapter="Tailor" data-clock="12:00">
+          <section class="socratic">
+            <p class="who-asks">Block 5 · Tailor to the JD</p>
+            <p class="q">Same you, different job. <em>What</em> should change on your resume, and what must <em>never</em> change?</p>
+            <div class="answer fragment"><b>Change:</b> the order, and the words in front. <b>Never change:</b> the facts. Tailoring is <b>translation</b>, not invention.</div>
+            <aside class="notes">
+              Welcome back! Block five. Here's the question: same you, different job. What should change on your resume, and what must never change? Type it. [answers] [click] The order changes, and the words in front change. The facts never change. Tailoring is translation, not invention. Now paste P2. The agent first breaks the job description into must haves, nice to haves and hidden keywords, then rewrites your resume using only facts from your interview.
+            </aside>
+          </section>
+
+          <section>
+            <h3>P2 breaks the JD into <em>evidence</em></h3>
+            <div class="split wide-left">
+              <table class="tbl">
+                <tr><th>Requirement</th><th>Tier</th><th>Rohan's evidence</th><th>Status</th></tr>
+                <tr><td>Python</td><td>must</td><td>Flask routes, random forest</td><td class="ok">Proven</td></tr>
+                <tr><td>SQL / MySQL</td><td>must</td><td>500+ records, title index</td><td class="ok">Proven</td></tr>
+                <tr class="fragment highlight-current-blue"><td><b>REST APIs</b></td><td>must</td><td>wrote “backend”, built 6 routes</td><td class="ok">Proven</td></tr>
+                <tr><td>Git + GitHub</td><td>must</td><td>internship deploy flow</td><td class="ok">Proven</td></tr>
+                <tr><td>Docker</td><td>nice</td><td>containerized the site</td><td class="ok">Proven</td></tr>
+                <tr><td>React · scikit-learn</td><td>nice</td><td>two projects</td><td class="ok">Proven</td></tr>
+                <tr><td>LLM API</td><td>nice</td><td>none</td><td class="bad">Missing</td></tr>
+                <tr><td>CI/CD · unit tests · cloud</td><td>nice</td><td>none</td><td class="bad">Missing</td></tr>
+              </table>
+              <div class="stack">
+                <div class="card hot"><span class="k">TRANSLATION</span><h4>“backend” → “REST APIs”</h4><p>Rohan built an API but wrote “backend.” The JD searches <b>REST APIs</b>. He built 6. Now it's true <i>and</i> searchable.</p></div>
+                <div class="card"><span class="k">NOT ADDED</span><h4>LLM API, AWS, CI/CD</h4><p>Missing means gap checklist. Never the resume.</p></div>
+              </div>
+            </div>
+            <aside class="notes">
+              Here's the requirement table it produces for the sample JD. Every requirement, whether it's a must have, Rohan's evidence, and the status. [click] Notice REST APIs is a must have. Rohan built an API, but he wrote backend. The agent changed it to built six REST API routes in Flask. That's not lying. That's translating your work into the recruiter's search words. And look at the bottom: LLM API, CI CD and cloud are missing, so the agent did not add them. They go to the gap checklist.
+            </aside>
+          </section>
+
+          <section>
+            <h3>P3, the stuffing check: <em>who just lost a skill?</em></h3>
+            <p class="small">Every skill must appear in a bullet, or you must explain it in 2 sentences. If not, it's gone.</p>
+            <div class="strike-list">
+              <span class="keep">Python</span><span class="keep">Java</span><span class="keep">C</span><span class="keep">JavaScript</span><span class="keep">HTML/CSS</span><span class="keep">React</span><span class="keep">Node.js</span><span class="keep">MySQL</span><span class="keep">MongoDB</span><span class="keep">Docker</span><span class="keep">scikit-learn</span>
+              <span class="cut fragment">Kubernetes</span><span class="cut fragment">Blockchain</span><span class="cut fragment">Deep Learning</span><span class="cut fragment">TensorFlow</span><span class="cut fragment">MS Office</span><span class="cut fragment">Teamwork</span><span class="cut fragment">Leadership</span>
+            </div>
+            <p class="callout fragment">Soft skills belong <b>inside bullets</b> (“for a 3 person team”), not in a list. Lost a skill? <b>Type it in the chat.</b> You just dodged an awkward interview question.</p>
+            <aside class="notes">
+              Now prompt P3, the stuffing check. Every skill in your skills section must appear in at least one bullet, or you must be able to explain it in two sentences. If not, it's gone. Watch Rohan's list. [click] Kubernetes, gone, one video. [click] Blockchain, gone. [click] Deep Learning, [click] TensorFlow, no project uses them. [click] MS Office, [click] Teamwork, [click] Leadership. Soft skills don't belong in a list; show teamwork inside a bullet instead. [click] So, who just lost a skill? Type it in the chat. Don't feel bad. You just saved yourself from an awkward interview question.
+            </aside>
+          </section>
+        </section>
+
+        <!-- ================= 6. ATS CHECK (12:15) ================= -->
+        <section data-chapter="Check" data-clock="12:15">
+          <section class="socratic">
+            <p class="who-asks">Block 6 · ATS check + match report</p>
+            <p class="q">A tool says your resume scores <em>81/100</em>. What does that 81 actually <em>mean</em>?</p>
+            <div class="answer fragment">It's an <b>estimate</b> from one set of rules. Every company's ATS is configured differently, and no tool can promise you'll pass. What a score is great at: <b>showing you gaps</b>.</div>
+            <aside class="notes">
+              Block six. A tool says your resume scores 81 out of 100. What does that 81 actually mean? [answers: 81 percent chance, I pass] [click] Honestly? It's an estimate from one set of rules. Every company's ATS is set up differently, and no tool can promise you'll pass. What it's great at is showing you gaps. Let's look at how the score is made, so it stops being magic.
+            </aside>
+          </section>
+
+          <section>
+            <h3>How the score is made: <em>show the math</em></h3>
+            <div class="split">
+              <div>
+                <div class="scorebars">
+                  <div class="scorebar"><span>Before</span><div class="track"><span style="--w: 20%; background: var(--bad)"></span></div><b>20</b></div>
+                  <div class="scorebar"><span>After</span><div class="track"><span style="--w: 81%; background: var(--grad)"></span></div><b>81</b></div>
+                </div>
+                <div class="term">
+                  <div class="term-bar"><i></i><i></i><i></i><span>python ats_check.py rohan_after.pdf nimbus_jd.txt</span><button class="run" data-out="#score-out" type="button">▶ Run</button></div>
+                  <pre><code class="output nohighlight" id="score-out" data-noescape>Must  Git            Proven (in a bullet)
+Must  Python         Proven (in a bullet)
+Must  REST APIs      Proven (in a bullet)
+Must  SQL            Proven (in a bullet)
+Nice  Docker         Proven (in a bullet)
+Nice  LLM API        <mark>Missing</mark>
+Nice  CI/CD          <mark>Missing</mark>
+<span class="dim">…</span>
+<mark class="hi">Score: 81/100</mark>  (must 4/4 x70, nice 4/11 x30)</code></pre>
+                </div>
+              </div>
+              <div class="stack">
+                <div class="card hot"><span class="k">FORMULA</span><h4>must ÷ all must × 70 + nice ÷ all nice × 30</h4><p>4/4 × 70 = 70.0 &nbsp;+&nbsp; 4/11 × 30 = 10.9 &nbsp;→&nbsp; <b>81</b></p></div>
+                <div class="card"><span class="k">THE CATCH</span><h4>“Found” means proven</h4><p>A keyword only counts if it's in a bullet with context. Listed in Skills only? That's <b>Weak</b>.</p></div>
+                <div class="card"><span class="k">P4 ALSO CHECKS</span><h4>Parse · placement · format · 7 second scan</h4><p>Then gives you the top 5 fixes, in order.</p></div>
+              </div>
+            </div>
+            <aside class="notes">
+              Here's the math. Paste P4, and it does three things: it parses your text the way a system would and shows what it can't read, it scores keyword coverage against the job, and it lists format problems. The score is simple. Must haves found, divided by all must haves, times seventy, plus nice to haves found, divided by all nice to haves, times thirty. [click Run] Rohan after: four of four must haves, four of eleven nice to haves. Seventy plus 10.9 is 81. And here's the catch: a keyword only counts if it appears in a bullet with context. If Python is only in your skills list, that's weak. Important: this is our agent's estimate. If you see Docker missing and Docker is a must have, that's either a resume fix, because you've used it, or a learning task, because you haven't.
+            </aside>
+          </section>
+
+          <section>
+            <h3>P5: missing isn't a wording task. <em>It's a learning task.</em></h3>
+            <div class="split even">
+              <div class="stack">
+                <div class="card hot"><span class="k">GAP · LLM API</span><h4>Add an AI feature to the library app</h4><p>A “summarize this book” button using the Claude or Gemini API. <i>Then</i> write the bullet.</p></div>
+                <div class="card hot"><span class="k">GAP · TESTS + CI/CD</span><h4>pytest + GitHub Actions</h4><p>Tests for the 6 routes, run on every push. One weekend.</p></div>
+                <div class="card hot"><span class="k">GAP · CLOUD</span><h4>Deploy it on a free tier</h4><p>And put the live link on your resume.</p></div>
+              </div>
+              <div class="takeaway">
+                <p class="label">Screenshot this</p>
+                P5 gives you a <b>match report</b>, a <b>gap checklist</b> with one action you can finish in 1 to 2 weeks, <b>3 to 5 STAR interview stories</b> built only from your answers, and a 2 line <b>“tell me about yourself.”</b><br /><br />This is your study plan for the next month.
+              </div>
+            </div>
+            <aside class="notes">
+              Now prompt P5 gives you your match report and gap checklist. Look at Rohan's. LLM API is missing. The fix isn't to write LLM on his resume. The fix is to add a small AI feature to his library app, maybe a summarize this book button using the Claude or Gemini API, and then write that bullet honestly. Tests and CI: write pytest tests for his six routes and run them with GitHub Actions. Cloud: deploy it on a free tier. P5 also gives you three to five interview stories in STAR format, built only from your answers, and a two line answer to tell me about yourself. Screenshot it. This is your study plan for the next month.
+            </aside>
+          </section>
+        </section>
+
+        <!-- ================= 7. EXPORT (12:30) ================= -->
+        <section data-chapter="Export" data-clock="12:30">
+          <section class="socratic">
+            <p class="who-asks">Block 7 · Export in Jake's Resume</p>
+            <p class="q">Why do so many software students use the <em>same plain template</em>?</p>
+            <div class="answer fragment">Because <b>parsers love it and recruiters can scan it</b>. Jake's Resume is one column, standard headings, clean text. Free on Overleaf, open source, by Jake Gutierrez.</div>
+            <aside class="notes">
+              Block seven. Why do so many software students use the same plain template? [answers] [click] Because parsers love it, and recruiters can scan it. It's called Jake's Resume. One column, standard headings, clean text. It's free on Overleaf. Open Overleaf, search Jake's Resume in templates, and click Open as Template.
+            </aside>
+          </section>
+
+          <section>
+            <h3>Overleaf in <em>5 steps</em>, no LaTeX knowledge needed</h3>
+            <div class="split">
+              <div class="stack">
+                <ol class="steps">
+                  <li>Templates › search <b>Jake's Resume</b> › Open as Template</li>
+                  <li>Keep everything above <code>\begin{document}</code></li>
+                  <li>Paste <b>P6</b> in your agent, copy its code</li>
+                  <li>Replace everything between <code>\begin{document}</code> and <code>\end{document}</code></li>
+                  <li><b>Recompile</b> › check it's one page › Download PDF</li>
+                </ol>
+                <p class="callout">Final check: open the PDF, <b>Ctrl A, Ctrl C</b>, paste in Notepad. Clean text in order means a parser reads it too.</p>
+              </div>
+              <table class="tbl">
+                <tr><th>Red error looks like</th><th>Fix</th></tr>
+                <tr><td>Misplaced alignment tab &amp;</td><td>Write <code>\&amp;</code></td></tr>
+                <tr><td>Text cut off after %</td><td>Write <code>\%</code></td></tr>
+                <tr><td>Missing $ inserted</td><td><code>\_</code> · <code>$^2$</code> · <code>\#</code></td></tr>
+                <tr><td>Runaway argument</td><td>Missing <code>}</code>: ask the agent “fix this”</td></tr>
+                <tr><td>Perhaps a missing \item</td><td>A list with no item inside: paste the log to the agent</td></tr>
+                <tr><td>Two pages</td><td>Cut the least relevant project</td></tr>
+              </table>
+            </div>
+            <aside class="notes">
+              Paste P6 into your agent. It gives you the LaTeX for your sections. In Overleaf, replace the content between begin document and end document, click Recompile, and download the PDF. If you see a red error, copy the error message back to your agent and say fix this. Most errors are a missing backslash before a percent or an ampersand sign. Fun fact: when we tested this kit, the sample file itself had a perhaps a missing item error, a list with nothing inside it. The fix took one line. Final check: open the downloaded PDF, Ctrl A, Ctrl C, paste in Notepad. Text should come out in order. That's your parse test.
+            </aside>
+          </section>
+        </section>
+
+        <!-- ================= 8. WITHOUT CLAUDE (12:45) ================= -->
+        <section data-chapter="Backup" data-clock="12:45">
+          <section class="socratic">
+            <p class="who-asks">Block 8 · Without Claude</p>
+            <p class="q">Claude hits its limit in the middle of your application. <em>Is your agent dead?</em></p>
+            <div class="answer fragment">No. The <b>method</b> matters more than the tool. The same prompts work in ChatGPT, Gemini or any free AI. They aren't magic words for Claude; they're good instructions.</div>
+            <aside class="notes">
+              Block eight. Claude hits its limit right in the middle of your application. Is your agent dead? [answers] [click] No! The method matters more than the tool. Our prompts work in ChatGPT, Gemini or any free AI. Paste P0 as your first message, the Rules pack as the second, and say remember these rules for this chat. One difference: without a Project, the AI forgets between chats, so keep P0, the Rules pack and your interview answers in one Google Doc.
+            </aside>
+          </section>
+
+          <section>
+            <h3>Backup two: a <em>60 line ATS checker</em>, no AI at all</h3>
+            <div class="split wide-left">
+              <div class="term">
+                <div class="term-bar"><i></i><i></i><i></i><span>ats_check.py</span></div>
+                <pre><code class="language-python" data-trim>def found(skill, aliases, text):
+    for term in [skill] + aliases:
+        if re.search(r"(?&lt;![a-z0-9])"
+                     + re.escape(term.lower())
+                     + r"(?![a-z0-9])", text.lower()):
+            return True
+    return False
+
+# a skill only counts if a bullet proves it
+if found(skill, aliases, bullets): status = "Proven"
+elif found(skill, aliases, resume): status = "Weak"
+else: status = "Missing"
+
+score = must_hit / must_all * 70 + nice_hit / nice_all * 30</code></pre>
+              </div>
+              <div class="stack">
+                <div class="card hot"><span class="k">RUN IT IN COLAB</span><h4>Nothing to install</h4><p><code>!pip install pdfplumber</code>, paste the script, upload your PDF, JD and <code>skills.json</code>.</p></div>
+                <div class="card"><span class="k">TRAIN IT</span><h4>Edit its knowledge, not its code</h4><p>JD says “RESTful services”? Add it to the REST APIs aliases in <code>skills.json</code>.</p></div>
+                <div class="card"><span class="k">ALSO IN THE BROWSER</span><h4>Agent Lab, tab 3</h4><p>The same checker ported to JavaScript. Identical output, tested.</p></div>
+              </div>
+            </div>
+            <aside class="notes">
+              Backup two, for the coders: a sixty line Python ATS checker. It reads your PDF, pulls the job's keywords, and gives you a match score. No AI needed. Here's the heart of it. A word boundary search for every skill and its aliases. And the key idea: a skill only counts as proven if it appears in a bullet. If it's only listed, it's weak. You can run it in Google Colab with nothing to install. And you train it the same way you train the agent: you edit its knowledge, the skills file, not its code. It's also inside our Agent Lab, ported to JavaScript, giving exactly the same output.
+            </aside>
+          </section>
+        </section>
+
+        <!-- ================= 9. TRAIN IT + WRAP (12:52) ================= -->
+        <section data-chapter="Train" data-clock="12:52">
+          <section class="socratic">
+            <p class="who-asks">Block 9 · Train it</p>
+            <p class="q">How do you <em>train</em> an AI without writing a single line of code?</p>
+            <div class="answer fragment">The same way you train a teammate: when it writes a line you don't like, don't just fix it. <b>Tell it why</b>, and ask it to save that as a rule with <b>P8</b>. Next time, it won't repeat the mistake.</div>
+            <aside class="notes">
+              Last block. How do you train an AI without writing a single line of code? [answers] [click] The same way you'd train a teammate. Every time the agent writes a line you don't like, don't just fix it. Tell it why, and then ask it to update its rules with P8. Next time, it won't repeat that mistake. That's what makes this an agent and not a one time chat.
+            </aside>
+          </section>
+
+          <section>
+            <h3>The loop: <em>use · notice · save · re test</em></h3>
+            <div class="split">
+              <div class="flow" style="grid-template-columns: repeat(2, 1fr); margin-top: 0">
+                <div class="stop"><span class="num">01 · P7</span><h4>Use</h4><p>Run it on a new JD</p></div>
+                <div class="stop"><span class="num">02</span><h4>Notice</h4><p>What did you fix by hand?</p></div>
+                <div class="stop"><span class="num">03 · P8</span><h4>Save</h4><p>Turn it into a rule</p></div>
+                <div class="stop"><span class="num">04</span><h4>Re test</h4><p>Same JD, same quality or better</p></div>
+              </div>
+              <div class="term">
+                <div class="term-bar"><i></i><i></i><i></i><span>P8 · LEARN</span></div>
+                <pre><code class="wrap nohighlight" data-noescape>Mode: LEARN.
+<mark class="hi">You keep using "leveraged". I hate it.</mark>
+
+<span class="dim">agent ›</span> New rule:
+  Never use "leveraged", "spearheaded" or
+  "utilized". Use a plain verb that says
+  what was built.
+
+## My learned rules
+- Never use "leveraged" ...</code></pre>
+              </div>
+            </div>
+            <p class="callout">Then replace <code>rules_pack.md</code> in your Project. <b>Every new chat</b> follows the rule.</p>
+            <aside class="notes">
+              Here's the loop you repeat after every application. Use it on a new job with P7. Notice anything you had to fix by hand. Save it as a rule with P8. And re test on a job you already did. Here's an example. Mode learn: you keep using leveraged, I hate it. The agent turns that into a general rule, and gives you the updated my learned rules section. You replace the Rules pack file in your project, and from then on, every new chat follows it.
+            </aside>
+          </section>
+
+          <section>
+            <h3>Take it further, and turn <em>today</em> into a resume line</h3>
+            <div class="split wide-left">
+              <table class="tbl">
+                <tr><th>Level</th><th>Upgrade</th><th>How</th></tr>
+                <tr><td class="ok">Easy</td><td>Good and bad examples</td><td>3 best bullets, 3 rejected ones, in the Rules pack</td></tr>
+                <tr><td class="ok">Easy</td><td>Application log</td><td>Company, date, score, outcome. Which version got callbacks?</td></tr>
+                <tr><td class="warn">Medium</td><td>Cover letter mode</td><td>150 words, 3 proofs from the match report</td></tr>
+                <tr><td class="warn">Medium</td><td>Mock interview mode</td><td>5 questions from your resume, scored STAR answers</td></tr>
+                <tr><td class="warn">Medium</td><td>Package as a Skill</td><td>Usable in any chat, not just one Project</td></tr>
+                <tr><td class="bad">Advanced</td><td>Your own app</td><td>An LLM API with P0 as the system prompt, plus a web form</td></tr>
+              </table>
+              <div class="takeaway"><p class="label">The last upgrade is a bullet</p>“Built a resume tailoring tool using an <b>LLM API</b> and a <b>Python keyword matcher</b>.”<br /><br />And it closes Rohan's LLM API gap.</div>
+            </div>
+            <aside class="notes">
+              And if you want to go further, here are upgrades from easy to advanced. Add your best and worst bullets as examples. Keep an application log and ask which version got callbacks. Add a cover letter mode, a mock interview mode, or package the whole thing as a Claude Skill so it works in any chat. And the advanced one: build your own app with an LLM API, using P0 as the system prompt. Here's the point I love: that last upgrade turns this workshop itself into a resume bullet. Built a resume tailoring tool using an LLM API and a Python keyword matcher. And it closes the exact gap Rohan had.
+            </aside>
+          </section>
+
+          <section>
+            <h3>Your homework, and your <em>toolkit</em></h3>
+            <div class="split">
+              <ol class="steps">
+                <li>Run <b>P7</b> on <b>2 more</b> job descriptions this week. Tailoring takes 15 minutes, not 2 hours.</li>
+                <li>Fixed something by hand? Save it with <b>P8</b>.</li>
+                <li>Work on <b>one</b> item from your gap checklist.</li>
+                <li>Post your before and after on LinkedIn and tag <b>KlarSkill</b>.</li>
+                <li>Feedback form in the chat: <b>1 minute</b>.</li>
+              </ol>
+              <div class="card hot"><span class="k">IN THE CHAT NOW</span><h4>resume-agent-kit</h4><p>Prompts P0 to P9 · the Rules pack · sample files · the Python checker and Colab notebook · the Agent Lab · the build video.</p></div>
+            </div>
+            <aside class="notes">
+              Your homework: run the agent on two more job descriptions this week. You'll see tailoring takes fifteen minutes instead of two hours. Every time you fix something by hand, save it with P8. Work on one item from your gap checklist. And please fill the one minute feedback form in the chat. Share your before and after on LinkedIn and tag KlarSkill; we'll repost the best ones.
+            </aside>
+          </section>
+        </section>
+
+        <!-- ================= Q&A: THE HOT SEAT ================= -->
+        <section data-chapter="Q&amp;A" data-clock="12:56">
+          <section>
+            <h3>Q&amp;A: <em>the hot seat</em></h3>
+            <div class="hotseat" id="hotseat">
+              <div class="hs-card" id="hs-card">
+                <div class="hs-empty"><b>12 questions. You pick.</b>Shout a number from 1 to 12, or press D to draw one at random. Before I answer, I'll ask you one back.</div>
+              </div>
+              <div class="hs-side">
+                <div class="hs-grid" id="hs-grid"></div>
+                <button class="act" type="button" id="hs-draw">🎲 Draw a random card (D)</button>
+                <button class="act ghost" type="button" id="hs-next">Next stage (N)</button>
+                <p class="keys"><kbd>D</kbd> draw · <kbd>N</kbd> ask back → answer<br />Socratic rule: <b>the room answers first</b>.</p>
+              </div>
+            </div>
+            <aside class="notes">
+              Okay, the hot seat! These are the twelve questions students ask most. Shout a number from one to twelve, or I'll draw one at random. But here's the rule: before I answer, I ask you one question back, and the room answers first. Then I reveal my answer. Press D to draw, N to move from the question, to my question back, to the answer. [Draw 3 or 4 cards, depending on time; the full bank with answers is in QA_HOT_SEAT.md]
+            </aside>
+          </section>
+
+          <section>
+            <h3>Stuck? <em>Troubleshooting</em></h3>
+            <table class="tbl">
+              <tr><th>Problem</th><th>Fix</th></tr>
+              <tr><td>Agent ignores the instructions</td><td>The chat was started outside the Project. Start a new chat from inside it.</td></tr>
+              <tr><td>Agent can't read the PDF</td><td>Switch on Code execution and file creation in Settings › Capabilities, or paste the text.</td></tr>
+              <tr><td>Agent invents a number</td><td>Reply “Rule 1: never invent. Remove it or ask me.” Then save it with P8.</td></tr>
+              <tr><td>Usage limit reached</td><td>Continue in another AI with P0 (Without Claude, option A).</td></tr>
+              <tr><td>Overleaf shows 2 pages</td><td>Ask the agent to cut the least JD relevant bullets.</td></tr>
+              <tr><td>No resume at all</td><td>Run P1 with “I don't have a resume; interview me from zero.”</td></tr>
+            </table>
+            <aside class="notes">Backup slide for the most common problems. Leave it up while the co host helps anyone who's stuck.</aside>
+          </section>
+
+          <section class="closing" data-background-gradient="radial-gradient(ellipse at 15% 0%, rgba(34,211,238,0.20), transparent 55%), radial-gradient(ellipse at 95% 100%, rgba(59,123,255,0.25), transparent 55%), linear-gradient(180deg, #0f1d2b 0%, #0b1219 100%)">
+            <img class="logo" src="../assets/brand/klarskill-logo-on-dark.png" alt="KlarSkill" />
+            <h2>Thank you, and all the best for your <em>applications!</em></h2>
+            <p class="muted" style="font-size: 0.7em">Learn through real projects with KlarSkill. Scan to follow us.</p>
+            <div class="socials">
+              <a class="social" href="https://klarskill.club" target="_blank" rel="noopener">
+                <img src="../assets/img/qr-site.svg" alt="QR code for klarskill.club" />
+                <span><span class="net">Website</span><span class="handle">klarskill.club</span><span class="sub">workshops and certification</span></span>
+              </a>
+              <a class="social" href="https://www.instagram.com/klarskill" target="_blank" rel="noopener">
+                <img src="../assets/img/qr-instagram.svg" alt="QR code for KlarSkill on Instagram" />
+                <span><span class="net">Instagram</span><span class="handle">@klarskill</span><span class="sub">tag us with your before and after</span></span>
+              </a>
+              <a class="social" href="https://www.linkedin.com/company/klarskill/" target="_blank" rel="noopener">
+                <img src="../assets/img/qr-linkedin.svg" alt="QR code for KlarSkill on LinkedIn" />
+                <span><span class="net">LinkedIn</span><span class="handle">KlarSkill</span><span class="sub">we repost the best ones</span></span>
+              </a>
+            </div>
+            <aside class="notes">
+              Thank you so much for spending your Sunday morning with us. You came in with a resume, and you're leaving with a tool. Scan any of these to follow KlarSkill: our website, klarskill dot club, our Instagram, and our LinkedIn. Tag us when you post your before and after. And all the best for your applications!
+            </aside>
+          </section>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/highlight/highlight.min.js"></script>
+    <script src="hotseat-data.js"></script>
+    <script src="slides.js"></script>
+  </body>
+</html>

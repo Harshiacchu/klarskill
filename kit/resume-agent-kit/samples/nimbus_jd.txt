@@ -1,0 +1,30 @@
+Software Engineer Intern – Backend & AI (6 months)
+Nimbus Analytics · Bengaluru (Hybrid) · Stipend: ₹35,000/month
+
+About the role
+You'll join our platform team to build APIs and data features behind our
+analytics product, including our new LLM-powered assistant.
+
+What you'll do
+- Build and maintain REST APIs in Python (FastAPI or Flask)
+- Write SQL queries and design tables in PostgreSQL or MySQL
+- Help integrate LLM APIs into product features and test their outputs
+- Write unit tests and contribute to CI/CD pipelines
+- Collaborate using Git and code reviews
+
+Must have
+- Strong Python fundamentals
+- SQL and relational database basics
+- Experience building at least one REST API
+- Git and GitHub
+
+Nice to have
+- Docker
+- Any cloud platform (AWS, GCP or Azure)
+- Experience calling an LLM API (OpenAI, Anthropic, Gemini)
+- React or any frontend framework
+- Basic machine learning (scikit-learn)
+
+Eligibility
+- B.Tech/B.E. in CS or related, graduating 2027
+- Available full-time from January 2027

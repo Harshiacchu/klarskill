@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build an AI Agent That Writes Your Resume · KlarSkill</title>
+    <meta
+      name="description"
+      content="KlarSkill live workshop: build a free resume agent, run it on your resume and a real job description, then test the result like an ATS."
+    />
+    <link rel="icon" href="assets/brand/klarskill-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@600;700&display=swap"
+    />
+    <style>
+      :root { --bg:#0b1219; --card:#111b24; --line:#22323f; --ink:#e8f1f6; --muted:#8a9ba8; --accent:#3fd0f5; --grad:linear-gradient(90deg,#22d3ee,#3b7bff); }
+      * { box-sizing: border-box; }
+      body { margin:0; min-height:100vh; background:var(--bg); color:var(--ink); font:400 17px/1.55 Inter, system-ui, sans-serif; display:flex; justify-content:center; }
+      main { width:min(980px, 92vw); padding:64px 0 48px; }
+      .logo { height:40px; }
+      h1 { font:700 clamp(32px,5vw,52px)/1.08 "Inter Tight", sans-serif; margin:36px 0 14px; letter-spacing:-0.02em; }
+      h1 em { font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+      .lede { color:var(--muted); max-width:640px; margin:0 0 8px; }
+      .meta { color:var(--accent); font-size:15px; margin:0 0 40px; }
+      .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+      a.card { display:block; padding:22px; border:1px solid var(--line); border-radius:14px; background:var(--card); color:inherit; text-decoration:none; transition:border-color .2s, transform .2s; }
+      a.card:hover { border-color:var(--accent); transform:translateY(-2px); }
+      a.card b { display:block; font:600 20px "Inter Tight", sans-serif; margin-bottom:6px; }
+      a.card span { color:var(--muted); font-size:15px; }
+      footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; display:flex; gap:20px; flex-wrap:wrap; }
+      footer a { color:var(--accent); text-decoration:none; }
+      section { margin-top:56px; }
+      h2 { font:600 26px "Inter Tight", sans-serif; margin:0 0 6px; }
+      h2 em { font-style:normal; color:var(--accent); }
+      .sub { color:var(--muted); margin:0 0 20px; }
+      ol.agenda { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:10px; }
+      ol.agenda li { display:grid; grid-template-columns:64px 1fr; padding:12px 16px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+      ol.agenda time { color:var(--accent); font:500 14px ui-monospace, monospace; grid-row:span 2; padding-top:3px; }
+      ol.agenda b { font-weight:500; }
+      ol.agenda span { color:var(--muted); font-size:14px; }
+      ol.agenda li.brk { border-style:dashed; opacity:.75; }
+      .pillars { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+      .pillars div { padding:20px; border:1px solid var(--line); border-radius:14px; background:var(--card); }
+      .pillars b { display:block; font:600 18px "Inter Tight", sans-serif; margin-bottom:4px; }
+      .pillars span, .stats span { color:var(--muted); font-size:15px; }
+      .stats { display:flex; gap:40px; flex-wrap:wrap; margin-top:24px; }
+      .stats b { display:block; font:700 30px "Inter Tight", sans-serif; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="https://klarskill.club" target="_blank" rel="noopener"><img class="logo" src="assets/brand/klarskill-logo-on-dark.png" alt="KlarSkill" /></a>
+      <h1>Build an AI agent that writes your resume, <em>then tests it like an ATS</em></h1>
+      <p class="lede">A 2 hour live KlarSkill workshop. Set up a free, reusable resume agent, run it on your own resume and one real job description, and leave with a tailored resume, an ATS report and a gap checklist.</p>
+      <p class="meta">Speaker: Preethi · Sunday 27 December 2026 · 11:00 AM to 1:00 PM IST · live online</p>
+      <div class="grid">
+        <a class="card" href="slides/"><b>Slides</b><span>The full workshop deck. Arrow keys to move, S for speaker notes.</span></a>
+        <a class="card" href="agent-lab/"><b>Agent Lab</b><span>Assemble the agent, run it on Rohan, and test a resume like an ATS.</span></a>
+        <a class="card" href="video/agent-build-mockup.mp4"><b>Build video</b><span>The whole agent build in under 2 minutes.</span></a>
+        <a class="card" href="https://github.com/Harshiacchu/klarskill/tree/main/kit/resume-agent-kit" target="_blank" rel="noopener"><b>Student kit</b><span>Prompts P0 to P9, the rules pack, samples and the Python ATS checker.</span></a>
+      </div>
+
+      <section>
+        <h2>What we'll cover <em>today</em></h2>
+        <p class="sub">Nine blocks in two hours. Every block opens with a question for you, and the answer comes after.</p>
+        <ol class="agenda">
+          <li><time>11:00</time><b>Hook</b><span>Why your resume has two readers</span></li>
+          <li><time>11:08</time><b>How an ATS reads you</b><span>What breaks parsing, myth or fact</span></li>
+          <li><time>11:20</time><b>Build the agent</b><span>Instructions, files, flow, memory</span></li>
+          <li><time>11:35</time><b>Socratic interview</b><span>Dig out 5 to 10 real, quantified facts</span></li>
+          <li class="brk"><time>11:55</time><b>Break</b><span>5 minutes, everyone catches up</span></li>
+          <li><time>12:00</time><b>Tailor to the JD</b><span>Rewrite for one real job description</span></li>
+          <li><time>12:15</time><b>ATS check + match report</b><span>Score, matched keywords, gap checklist</span></li>
+          <li><time>12:30</time><b>Export in Jake's Resume</b><span>One clean, single column PDF</span></li>
+          <li><time>12:45</time><b>Without Claude</b><span>A backup method that works anywhere</span></li>
+          <li><time>12:52</time><b>Train it + hot seat Q&amp;A</b><span>Make it yours, then your questions</span></li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>About <em>KlarSkill</em></h2>
+        <p class="sub">KlarSkill is a practical learning platform that helps you build in demand skills through hands on workshops, live classes and curated courses. Learn by building something real.</p>
+        <div class="pillars">
+          <div><b>Hands on learning</b><span>Work on real projects and solve practical problems.</span></div>
+          <div><b>Expert guidance</b><span>Learn from experienced professionals and industry experts.</span></div>
+          <div><b>Real outcomes</b><span>Build a portfolio, gain confidence and apply your skills in real life.</span></div>
+        </div>
+        <div class="stats">
+          <div><b>2,400+</b><span>active learners across India</span></div>
+          <div><b>38</b><span>practitioner mentors</span></div>
+          <div><b>Chennai</b><span>live online masterclasses</span></div>
+        </div>
+      </section>
+      <footer>
+        <a href="https://klarskill.club" target="_blank" rel="noopener">klarskill.club</a>
+        <a href="https://www.instagram.com/klarskill" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/company/klarskill/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Harshiacchu/klarskill" target="_blank" rel="noopener">Source on GitHub</a>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+ROHAN VERMA
+[photo]  📞 +91 98XXX XXXXX  ✉ rohan.verma@example.com  📍 Pune
+DOB: 12/03/2004 | Gender: Male | Languages: English, Hindi, Marathi
+
+CAREER OBJECTIVE
+To work in a challenging and dynamic environment where I can utilize my
+skills and knowledge for the growth of the organization and myself.
+
+EDUCATION
+B.Tech Computer Science, ABC Institute of Technology, Pune   2023 – 2027
+CGPA: 8.1
+HSC (Class XII) – 88%   |   SSC (Class X) – 92%
+
+SKILLS
+Python ★★★★★  Java ★★★★  C ★★★★  HTML/CSS ★★★★★  JavaScript ★★★
+React ★★★  Node.js ★★★  MySQL ★★★★  MongoDB ★★★  Machine Learning ★★★★
+Deep Learning ★★★  TensorFlow ★★★  Kubernetes ★★  Blockchain ★★
+MS Office ★★★★★  Teamwork ★★★★★  Leadership ★★★★★
+
+INTERNSHIP
+Web Development Intern, Small Software Firm, Pune   May – June 2025
+- Responsible for working on the company website.
+- Learned Docker and GitHub.
+- Worked with the team on various tasks.
+
+PROJECTS
+Library Management System (Python, Flask, MySQL)
+- Made a library management system for college.
+- Has login, add books, search books features.
+
+Food Safety Finder (React, Node.js, MongoDB)
+- Website that shows restaurant hygiene ratings using government data.
+- Team project with 2 members.
+
+Reading Level Predictor (Python, scikit-learn)
+- Machine learning model to predict reading difficulty of text.
+- Got good accuracy.
+
+Campus Access Map (HTML, CSS, JavaScript)
+- Map showing accessible routes in campus for wheelchair users.
+
+ACHIEVEMENTS
+- Participated in Smart India Hackathon 2024.
+- Won 2nd prize in college coding competition.
+- Member of college coding club.
+
+HOBBIES
+Reading, Cricket, Travelling, Listening to music
+
+DECLARATION
+I hereby declare that the above information is true to the best of my
+knowledge.

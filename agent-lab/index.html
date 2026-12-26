@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent Lab · KlarSkill</title>
+    <meta
+      name="description"
+      content="Build a resume agent part by part, run its workflow on a sample student, and test a resume like an ATS, all in the browser."
+    />
+    <link rel="icon" href="../assets/brand/klarskill-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="https://klarskill.club" target="_blank" rel="noopener">
+        <img src="../assets/brand/klarskill-logo-on-dark.png" alt="KlarSkill" />
+      </a>
+      <div class="title">
+        <h1>Agent <em>Lab</em></h1>
+        <p>Build the resume agent, run it on Rohan, then test the result like an ATS.</p>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Lab sections">
+        <button role="tab" data-tab="build" aria-selected="true"><b>1</b> Assemble</button>
+        <button role="tab" data-tab="run" aria-selected="false"><b>2</b> Run the workflow</button>
+        <button role="tab" data-tab="ats" aria-selected="false"><b>3</b> ATS checker</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============ 1. ASSEMBLE ============ -->
+      <section class="panel active" id="tab-build" role="tabpanel">
+        <div class="build-grid">
+          <div>
+            <p class="label">An agent is four parts. Switch them on and off.</p>
+            <div class="parts" id="parts"></div>
+            <div class="formula" id="formula"></div>
+          </div>
+          <div class="chat-card">
+            <div class="chat-head">
+              <span class="dot"></span> Resume Agent
+              <select id="probe" aria-label="Message to send"></select>
+            </div>
+            <p class="predict" id="predict"></p>
+            <div class="chat" id="build-chat" aria-live="polite"></div>
+            <div class="fired" id="build-fired"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2. RUN ============ -->
+      <section class="panel" id="tab-run" role="tabpanel" hidden>
+        <ol class="pipeline" id="pipeline"></ol>
+        <div class="run-grid">
+          <div class="chat-card">
+            <div class="chat-head">
+              <span class="dot"></span> <span id="run-mode">start</span>
+              <span class="prompt-tag" id="run-prompt"></span>
+            </div>
+            <div class="chat" id="run-chat" aria-live="polite"></div>
+            <div class="choices" id="run-choices"></div>
+          </div>
+          <div class="artifact">
+            <p class="label" id="artifact-label">What you hold after this step</p>
+            <div id="artifact"></div>
+            <div class="fired" id="run-fired"></div>
+            <div class="run-nav">
+              <button type="button" id="prev">← Back</button>
+              <button type="button" class="primary" id="next">Next step →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3. ATS ============ -->
+      <section class="panel" id="tab-ats" role="tabpanel" hidden>
+        <div class="ats-grid">
+          <div class="inputs">
+            <div class="presets" id="presets">
+              <span class="label">Load</span>
+              <button type="button" data-preset="beforeParsed" aria-pressed="true">Rohan before (as the parser read the PDF)</button>
+              <button type="button" data-preset="beforeText" aria-pressed="false">Rohan before (text)</button>
+              <button type="button" data-preset="afterParsed" aria-pressed="false">Rohan after (Jake's format)</button>
+            </div>
+            <label>Resume text <small>paste yours: it never leaves this page</small>
+              <textarea id="resume" spellcheck="false"></textarea>
+            </label>
+            <label>Job description
+              <textarea id="jd" spellcheck="false" class="short"></textarea>
+            </label>
+            <details>
+              <summary>Train the checker: skills.json</summary>
+              <textarea id="skills" spellcheck="false" class="short"></textarea>
+              <p class="err" id="skills-err"></p>
+            </details>
+          </div>
+          <div class="results">
+            <div class="score-card">
+              <div class="ring" id="ring"><span id="score">0</span><small>/100</small></div>
+              <div class="math" id="math"></div>
+            </div>
+            <div class="two">
+              <div>
+                <p class="label">Parse check</p>
+                <ul class="checks" id="checks"></ul>
+                <p class="odd" id="odd"></p>
+              </div>
+              <div>
+                <p class="label">Keyword match</p>
+                <table class="kw"><tbody id="kw"></tbody></table>
+              </div>
+            </div>
+            <p class="note">
+              Same code as <code>ats_check.py</code>, ported line by line. An estimate for
+              learning: real ATS setups vary by company.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="ats.js"></script>
+    <script src="lab.js"></script>
+  </body>
+</html>

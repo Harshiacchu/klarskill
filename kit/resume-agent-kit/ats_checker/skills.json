@@ -1,0 +1,19 @@
+{
+  "Python": [],
+  "SQL": ["MySQL", "PostgreSQL", "Postgres"],
+  "REST APIs": ["REST API", "RESTful", "API routes", "API endpoints"],
+  "Git": ["GitHub", "GitLab"],
+  "FastAPI": [],
+  "Flask": [],
+  "Docker": ["container", "containerized"],
+  "AWS": ["Amazon Web Services"],
+  "GCP": ["Google Cloud"],
+  "Azure": [],
+  "LLM API": ["OpenAI", "Anthropic", "Claude API", "Gemini API", "LLM"],
+  "CI/CD": ["GitHub Actions", "continuous integration"],
+  "React": ["React.js", "ReactJS"],
+  "scikit-learn": ["sklearn"],
+  "Unit tests": ["unit testing", "pytest", "unittest"],
+  "Node.js": ["Node", "Express"],
+  "MongoDB": []
+}

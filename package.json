@@ -1,0 +1,13 @@
+{
+  "name": "klarskill-resume-agent-workshop",
+  "private": true,
+  "type": "module",
+  "description": "KlarSkill workshop kit: deck, Agent Lab, build video and resume-agent-kit",
+  "scripts": {
+    "serve": "python3 -m http.server 8642",
+    "test": "bash tests/run_all.sh",
+    "record": "node video/recorder/record.mjs",
+    "docs": "python3 tools/build_docs.py"
+  },
+  "devDependencies": { "playwright": "^1.66.1" }
+}

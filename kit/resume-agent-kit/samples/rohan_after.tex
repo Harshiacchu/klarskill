@@ -1,0 +1,131 @@
+%-------------------------
+% Rohan Verma, tailored for Nimbus Analytics (fictional demo student)
+% Preamble: Jake's Resume by Jake Gutierrez (MIT), based on sb2nov/resume
+%-------------------------
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% pdfLaTeX (Overleaf) only: make the PDF text copy cleanly
+\ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
+
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+\begin{center}
+  \textbf{\Huge \scshape Rohan Verma} \\ \vspace{1pt}
+  \small +91 98XXX XXXXX $|$ \href{mailto:rohan.verma@example.com}{\underline{rohan.verma@example.com}} $|$
+  \href{https://linkedin.com/in/rohan-verma-example}{\underline{linkedin.com/in/rohan-verma-example}} $|$
+  \href{https://github.com/rohanverma-example}{\underline{github.com/rohanverma-example}}
+\end{center}
+
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {ABC Institute of Technology}{Pune, India}
+    {B.Tech in Computer Science, CGPA 8.1/10}{2023 -- 2027}
+\resumeSubHeadingListEnd
+
+\section{Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Web Development Intern}{May 2025 -- Jun 2025}
+    {Brightline Softech}{Pune, India}
+    \resumeItemListStart
+      \resumeItem{Containerized the company website with \textbf{Docker} and set up a \textbf{GitHub}-based deployment workflow so the team could release by pushing code}
+      \resumeItem{Wrote a 2-page deployment guide that the team kept using after the internship}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Projects}
+\resumeSubHeadingListStart
+  \resumeProjectHeading
+    {\textbf{Library Management System} $|$ \emph{Python, Flask, MySQL, REST APIs}}{2025}
+    \resumeItemListStart
+      \resumeItem{Built 6 \textbf{REST API} routes in \textbf{Flask}, including login and search, for a 3-person app storing 500+ book records in \textbf{MySQL}}
+      \resumeItem{Added a database index on book titles to speed up title search, and designed the tables for books, members and loans}
+    \resumeItemListEnd
+  \resumeProjectHeading
+    {\textbf{Food Safety Finder} $|$ \emph{Node.js, Express, MongoDB, React}}{2025}
+    \resumeItemListStart
+      \resumeItem{Built the Node.js/Express API and MongoDB data layer for a 2-person app covering $\sim$2,000 restaurants from city hygiene data}
+      \resumeItem{Translated raw inspection violation codes into plain-English explanations for non-technical users}
+    \resumeItemListEnd
+  \resumeProjectHeading
+    {\textbf{Reading Level Predictor} $|$ \emph{Python, scikit-learn}}{2024}
+    \resumeItemListStart
+      \resumeItem{Trained a random forest on 1,000 text samples to predict reading difficulty, reaching R$^2$ 0.52 vs. 0.35 for a linear regression baseline}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Languages}{: Python, SQL, Java, C, JavaScript, HTML/CSS} \\
+    \textbf{Frameworks}{: Flask, Node.js, Express, React} \\
+    \textbf{Databases}{: MySQL, MongoDB} \\
+    \textbf{Developer Tools}{: Git, GitHub, Docker} \\
+    \textbf{Libraries}{: scikit-learn}
+  }}
+\end{itemize}
+
+\section{Achievements}
+% A plain bullet list. (Nesting \resumeItemListStart directly inside
+% \resumeSubHeadingListStart with no \item causes "perhaps a missing \item".)
+\begin{itemize}[leftmargin=0.3in]
+  \resumeItem{2nd place, college coding competition (2024)}
+  \resumeItem{Smart India Hackathon 2024 participant}
+\end{itemize}
+
+\end{document}
