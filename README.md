@@ -4,6 +4,7 @@
 
 A complete, tested kit for a 2 hour live KlarSkill workshop. In two hours every student sets up a free, reusable resume agent, runs it on their own resume and one real job description, and leaves with a tailored resume, an ATS report and a gap checklist.
 
+**Live site:** [klarskill-bice.vercel.app](https://klarskill-bice.vercel.app) · [slides](https://klarskill-bice.vercel.app/slides/) · [Agent Lab](https://klarskill-bice.vercel.app/agent-lab/)
 **Speaker:** Preethi
 **When:** Sunday 27 December 2026, 11:00 AM to 1:00 PM IST, live online
 **Audience:** college students and freshers. No coding needed for the main track.
